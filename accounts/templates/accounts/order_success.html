@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Placed</title>
+  <style>
+    body {
+      background-color: #d4edda;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .message {
+      font-size: 24px;
+      color: #155724;
+    }
+  </style>
+</head>
+<body>
+  <div class="message">
+    ✅ Your order for <strong>{{ order.food_name }}</strong> has been placed! <br>
+    Estimated delivery in {{ order.estimated_delivery.seconds|divisibleby:60 }} minutes.
+  </div>
+</body>
+</html>

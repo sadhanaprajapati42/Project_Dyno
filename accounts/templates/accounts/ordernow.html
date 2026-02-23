@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DYNO - Order Now</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-image: linear-gradient(to right, #ffffffcc, #ffffffcc), url("{% static 'accounts/images1/bg-pattern.jpg' %}");
+      background-size: cover;
+      background-attachment: fixed;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 40px;
+    }
+    .order-container {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .order-container img {
+      width: 280px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .details {
+      flex: 1;
+    }
+    .details h2 {
+      font-weight: bold;
+    }
+    .btn-place {
+      background-color: #ff5722;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      color: white;
+    }
+    .btn-place:hover {
+      background-color: #e64a19;
+    }
+    .success-box {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 10px;
+      background-color: #d4edda;
+      color: #155724;
+      font-size: 20px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="order-container">
+      <img src="{% static 'accounts/images/sample.jpg' %}" alt="Food Image">
+      <div class="details">
+        <h2>Delicious Paneer Biryani</h2>
+        <p><strong>Price:</strong> ₹199</p>
+        <p><strong>Delivery Time:</strong> Arriving in 30–40 minutes</p>
+        <p><strong>Description:</strong> A mouth-watering biryani made with premium basmati rice, fresh paneer, and aromatic spices.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="food_name" value="{{ food_name }}">
+            <input type="hidden" name="price" value="{{ price }}">
+            <input type="hidden" name="description" value="{{ description }}">
+            <button type="submit" class="btn-place">Place Order</button>
+        </form> 
+      </div>
+    </div>
+    
+    <div class="success-box" id="successMessage">
+      ✅ Your order has been placed successfully! 🍽️ <br> Sit back and relax while we prepare your food!
+    </div>
+  </div>
+
+  <script>
+    function placeOrder() {
+      document.getElementById('successMessage').style.display = 'block';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
